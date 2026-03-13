@@ -1,0 +1,42 @@
+package services;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.sql.Date;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+
+import Utils.CauLenh;
+import onTapJava.SinhVien;
+
+
+public class DocGhiFile {
+	public static ArrayList<SinhVien> docFile(){
+		ArrayList<SinhVien> danhSachSinhVien= new ArrayList<SinhVien>();
+		try {
+			
+			FileReader fr=new FileReader(CauLenh.FILE_PATH);
+			BufferedReader br=new BufferedReader(fr);
+			String line =null;
+			
+			while((line=br.readLine())!=null) {
+				String txt[]=line.split(",");
+				String MSV=txt[0];
+				String HoVaTen=txt[1];
+				String NgayThangNam=txt[2];
+				String Nganh=txt[3];
+				Double Diem=Double.parseDouble(txt[4]);
+				String Lop=txt[5];
+				danhSachSinhVien.add(new SinhVien(MSV,HoVaTen,NgayThangNam,Nganh,Diem,Lop));
+			}
+			br.close();
+			fr.close();
+		} catch (Exception e) {
+			// TODO: handle exception
+			System.out.print("bi loi r ma");
+		}
+		return danhSachSinhVien;
+
+}
+}

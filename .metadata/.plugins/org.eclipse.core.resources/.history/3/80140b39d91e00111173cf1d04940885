@@ -1,0 +1,166 @@
+package onTapJava;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import javax.swing.text.SimpleAttributeSet;
+
+import Dao.SinhVienDao;
+
+import java.sql.Connection;
+import java.sql.Date;
+
+import Utils.DBUtils;
+import Utils.kiemTra;
+import services.DocGhiFile;
+
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+
+public class Main {
+	private static Connection connection=null;
+	public static void main(String[] args) {
+		ArrayList<SinhVien> ds=new ArrayList<SinhVien>();
+		Scanner sc=new Scanner(System.in);
+		 ds=DocGhiFile.docFile();
+//		 SinhVienDao dao = SinhVienDao.getInstance();
+//		 int ketQua=0;
+//	        for(SinhVien a:ds) {
+//	        	a.inThongTin();
+//	 	        ketQua = dao.themSinhVien(a);
+//	        }
+//	        if (ketQua > 0) {
+//	            System.out.println("Thêm sinh viên thành công!");
+//	        } else {
+//	            System.out.println("Thêm sinh viên thất bại!");
+//	        }
+		 
+
+		 do {
+			    System.out.println("---QUẢN LÝ SINH VIÊN---");
+			    System.out.println("1. Thêm sinh viên");
+			    System.out.println("2. Xóa sinh viên theo MSV");
+			    System.out.println("3. Sửa thông tin sinh viên theo mã sinh viên");
+			    System.out.println("4. In sinh viên cùng lớp sinh hoạt");
+			    System.out.println("5. In tất cả sinh viên");
+			    System.out.println("6. In danh sách sinh viên cùng ngành");
+			    System.out.println("7. In danh sách sinh viên sắp xếp theo điểm trung bình");
+			    System.out.println("8. In danh sách sinh viên theo tháng nhập từ bàn phím");
+			    System.out.println("0. Thoát");
+			    System.out.print("Chọn chức năng: ");
+
+			    int chon = sc.nextInt();
+			    sc.nextLine(); // đọc bỏ ký tự xuống dòng
+
+			    switch (chon) {
+			        case 1:
+			        {
+			        	 System.out.println("Thêm sinh viên");
+			        	 System.out.print("Ngành (CNTT/KTPM): ");
+				         String nganh = sc.nextLine();
+				         if(!kiemTra.kiemTraNganh(nganh))
+				         {
+				        	 System.out.print("Ngành không hợp lệ!");
+				        	 return;
+				         }
+			        	 System.out.print("Mã SV: ");
+			             String mSV = sc.nextLine();
+			             if(!kiemTra.kiemTraMSV(mSV, nganh)) {
+			            	 System.out.print("MSV không hợp lệ!");
+				        	 return;
+			             }
+			             System.out.print("Họ tên: ");
+				         String hoVaTen = sc.nextLine();
+				         hoVaTen=kiemTra.chuanHoaTen(hoVaTen);
+				         System.out.print("Ngày sinh (MM/dd/yyyy): ");
+				         String ngayThangNam = sc.nextLine();
+				         Date ngaySinh=null;
+				         try {
+							ngaySinh=(Date) new SimpleDateFormat().parse(ngayThangNam);
+							if(kiemTra.kiemTraNgaySinh(ngaySinh))
+							{
+								if(!kiemTra.kiemTraTuoi(ngayThangNam))
+									return;
+							}
+							else
+								return;
+						} catch (ParseException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+				         System.out.print("Điểm TB: ");
+				         double diemTB = Double.parseDouble(sc.nextLine());
+				         if(!kiemTra.kiemTraDiem(diemTB)) {
+			            	 System.out.print("Điểm không hợp lệ!");
+				        	 return;
+			             }
+				         System.out.print("Lớp: ");
+				         String lop = sc.nextLine();
+				         SinhVien a=new SinhVien(mSV, hoVaTen, ngaySinh, nganh, diemTB, lop);
+				         ds.add(a);
+			        }
+			           
+			            break;
+			        case 2:
+			            System.out.println("Xóa sinh viên theo MSV");
+			            // gọi hàm xóa
+			            break;
+			        case 3:
+			            System.out.println("Sửa thông tin sinh viên");
+			            // gọi hàm sửa
+			            break;
+			        case 4:
+			            System.out.println("In sinh viên cùng lớp");
+			            // gọi hàm in theo lớp
+			            break;
+			        case 5:
+			            System.out.println("In tất cả sinh viên");
+			            {
+			            	for(SinhVien a:ds) {
+			       			 a.inThongTin();
+			       		 }
+			            }
+			            break;
+			        case 6:
+			            System.out.println("In sinh viên cùng ngành");
+			            // gọi hàm in theo ngành
+			            break;
+			        case 7:
+			            System.out.println("Sắp xếp theo điểm trung bình");
+			            // gọi hàm sắp xếp
+			            break;
+			        case 8:
+			            System.out.println("In sinh viên theo tháng sinh");
+			            // gọi hàm lọc theo tháng
+			            break;
+			        case 0:
+			            System.out.println("Thoát chương trình");
+			            System.exit(0);
+			            break;
+			    }
+			} while (true);
+	        
+
+	   //   kiem tra ket noi
+//			try {
+//				 connection=DBUtils.getInstance().getConnection();
+//				System.out.println("da ket noi thanh cong");
+//			} catch (Exception e) {
+//				System.out.println("khong ket noi duoc");
+//			}finally {
+//						if(connection!=null)
+//							try {
+//								connection.close();
+//								System.out.println("da ngat ket noi");
+//							} catch (SQLException e) {
+//								// TODO Auto-generated catch block
+//								e.printStackTrace();
+//							}
+//						
+//		}
+
+	}
+
+}

@@ -1,0 +1,115 @@
+package onTapJava;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import Dao.SinhVienDao;
+
+import java.sql.Connection;
+import Utils.DBUtils;
+import services.DocGhiFile;
+
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class Main {
+	private static Connection connection=null;
+	public static void main(String[] args) {
+		ArrayList<SinhVien> ds=new ArrayList<SinhVien>();
+		Scanner sc=new Scanner(System.in);
+		 ds=DocGhiFile.docFile();
+//		 SinhVienDao dao = SinhVienDao.getInstance();
+//		 int ketQua=0;
+//	        for(SinhVien a:ds) {
+//	        	a.inThongTin();
+//	 	        ketQua = dao.themSinhVien(a);
+//	        }
+//	        if (ketQua > 0) {
+//	            System.out.println("Thêm sinh viên thành công!");
+//	        } else {
+//	            System.out.println("Thêm sinh viên thất bại!");
+//	        }
+		 for(SinhVien a:ds) {
+			 a.inThongTin();
+		 }
+
+		 do {
+			    System.out.println("---QUẢN LÝ SINH VIÊN---");
+			    System.out.println("1. Thêm sinh viên");
+			    System.out.println("2. Xóa sinh viên theo MSV");
+			    System.out.println("3. Sửa thông tin sinh viên theo mã sinh viên");
+			    System.out.println("4. In sinh viên cùng lớp sinh hoạt");
+			    System.out.println("5. In tất cả sinh viên");
+			    System.out.println("6. In danh sách sinh viên cùng ngành");
+			    System.out.println("7. In danh sách sinh viên sắp xếp theo điểm trung bình");
+			    System.out.println("8. In danh sách sinh viên theo tháng nhập từ bàn phím");
+			    System.out.println("0. Thoát");
+			    System.out.print("Chọn chức năng: ");
+
+			    int chon = sc.nextInt();
+			    sc.nextLine(); // đọc bỏ ký tự xuống dòng
+
+			    switch (chon) {
+			        case 1:
+			            System.out.println(">> Thêm sinh viên");
+			            // gọi hàm thêm
+			            break;
+			        case 2:
+			            System.out.println(">> Xóa sinh viên theo MSV");
+			            // gọi hàm xóa
+			            break;
+			        case 3:
+			            System.out.println(">> Sửa thông tin sinh viên");
+			            // gọi hàm sửa
+			            break;
+			        case 4:
+			            System.out.println(">> In sinh viên cùng lớp");
+			            // gọi hàm in theo lớp
+			            break;
+			        case 5:
+			            System.out.println(">> In tất cả sinh viên");
+			            // gọi hàm in toàn bộ
+			            break;
+			        case 6:
+			            System.out.println(">> In sinh viên cùng ngành");
+			            // gọi hàm in theo ngành
+			            break;
+			        case 7:
+			            System.out.println(">> Sắp xếp theo điểm trung bình");
+			            // gọi hàm sắp xếp
+			            break;
+			        case 8:
+			            System.out.println(">> In sinh viên theo tháng sinh");
+			            // gọi hàm lọc theo tháng
+			            break;
+			        case 0:
+			            System.out.println(">> Thoát chương trình");
+			            System.exit(0);
+			            break;
+			        default:
+			            System.out.println(">> Lựa chọn không hợp lệ, vui lòng nhập lại!");
+			    }
+			} while (true);
+	        
+
+	   //   kiem tra ket noi
+//			try {
+//				 connection=DBUtils.getInstance().getConnection();
+//				System.out.println("da ket noi thanh cong");
+//			} catch (Exception e) {
+//				System.out.println("khong ket noi duoc");
+//			}finally {
+//						if(connection!=null)
+//							try {
+//								connection.close();
+//								System.out.println("da ngat ket noi");
+//							} catch (SQLException e) {
+//								// TODO Auto-generated catch block
+//								e.printStackTrace();
+//							}
+//						
+//		}
+
+	}
+
+}

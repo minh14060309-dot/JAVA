@@ -1,0 +1,106 @@
+package onTapJava;
+
+public class SinhVien {
+	private String MVS;
+	private String HoVaTen;
+	private String NgayThangNam;
+	private String Nganh;
+	private double DiemTrungBinh;
+	private String Lop;
+	
+	
+	
+	public String getMVS() {
+		return MVS;
+	}
+
+
+
+	public String getHoVaTen() {
+		return HoVaTen;
+	}
+
+
+
+	public String getNgayThangNam() {
+		return NgayThangNam;
+	}
+
+
+
+	public String getNganh() {
+		return Nganh;
+	}
+
+
+
+	public double getDiemTrungBinh() {
+		return DiemTrungBinh;
+	}
+
+
+
+	public String getLop() {
+		return Lop;
+	}
+
+
+
+	public void setMVS(String mVS) {
+		MVS = mVS;
+	}
+
+
+
+	public void setHoVaTen(String hoVaTen) {
+		HoVaTen = hoVaTen;
+	}
+
+
+
+	public void setNgayThangNam(String ngayThangNam) {
+		NgayThangNam = ngayThangNam;
+	}
+
+
+
+	public void setNganh(String nganh) {
+		Nganh = nganh;
+	}
+
+
+
+	public void setDiemTrungBinh(double diemTrungBinh) {
+		DiemTrungBinh = diemTrungBinh;
+	}
+
+
+
+	public void setLop(String lop) {
+		Lop = lop;
+	}
+
+
+
+	public SinhVien (String MSV,String HoVaTen,String NgayThangNam
+			,String Nganh,double diem,String lop) {
+		this.MVS=MSV;
+		this.HoVaTen=HoVaTen;
+		this.NgayThangNam=NgayThangNam;
+		this.Nganh=Nganh;
+		this.DiemTrungBinh=diem;
+		this.Lop=lop;
+		
+	}
+	public void inThongTin() {
+		
+			System.out.println("MSV:"+this.getMVS()+
+					"HoVaTen:"+this.getHoVaTen()+
+					"NgayThangNam:"+this.getNgayThangNam()+
+					"Nganh:"+getNganh()+
+					"Diem:"+getDiemTrungBinh()+
+					"Lop:"+getLop());
+	}
+	
+
+}

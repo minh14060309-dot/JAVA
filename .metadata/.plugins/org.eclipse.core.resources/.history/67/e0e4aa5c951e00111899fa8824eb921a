@@ -1,0 +1,40 @@
+package onTapJava;
+
+import java.util.ArrayList;
+import java.sql.Connection;
+import Utils.DBUtils;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class Main {
+	private static Connection connection=null;
+	public static void main(String[] args) {
+		ArrayList<SinhVien> ds=new ArrayList<SinhVien>();
+		 ds.add(new SinhVien("SV001", "Nguyen Van A", "01/01/2000", "CNTT", 8.5, "CTK42"));
+	        ds.add(new SinhVien("SV002", "Tran Thi B", "15/02/2001", "Kinh tế", 7.8, "KT43"));
+	        ds.add(new SinhVien("SV003", "Le Van C", "20/03/2000", "CNTT", 9.0, "CTK42"));
+	        for(SinhVien a:ds) {
+	        	a.inThongTin();
+	        }
+
+	   //   kiem tra ket noi
+			try {
+				 connection=DBUtils.getInstance().getConnection();
+				System.out.println("da ket noi thanh cong");
+			} catch (Exception e) {
+				System.out.println("khong ket noi duoc");
+			}finally {
+						if(connection!=null)
+							try {
+								connection.close();
+								System.out.println("da ngat ket noi");
+							} catch (SQLException e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
+						
+		}
+
+	}
+
+}

@@ -1,0 +1,70 @@
+package Utils;
+
+import java.sql.Date;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.regex.Pattern;
+
+public class kiemTra {
+	public static boolean kiemTraMSV(String MSV,String nganh) {
+		if(nganh.equalsIgnoreCase("CNTT")&&MSV.startsWith("455105")
+				||nganh.equalsIgnoreCase("KTPM")&&MSV.startsWith("455109"))
+				return true;
+		return false;
+	}
+	public static boolean kiemTraDiem(double diem) {
+		return diem>=0.0 && diem<=10.0;
+	}
+	public static boolean kiemTraNganh(String nganh) {
+		return nganh.equalsIgnoreCase("CNTT")||nganh.equalsIgnoreCase("KTPM");
+	}
+	
+	public static boolean kiemTraXepLoaiGIai(String xepLoai) {
+		if(xepLoai.equalsIgnoreCase("Nhat")||xepLoai.equalsIgnoreCase("Nhi")||xepLoai.equalsIgnoreCase("Ba")||xepLoai.equalsIgnoreCase("khuyen khich"))
+			return true;
+		else
+			return false;
+	}
+	
+	public static boolean kiemTraNgaySinh(Date ngaySinh) {
+		return Pattern.matches("^\\d{2}/\\d{2}/\\d{4}$",new SimpleDateFormat("MM/dd/yyyy").format(ngaySinh));
+	}
+	public static String chuanHoaTen(String hoTen) {
+	    // Xóa khoảng trắng thừa ở đầu và cuối, chuyển về chữ thường
+	    hoTen = hoTen.trim().toLowerCase();
+
+	    // Tách các từ theo khoảng trắng
+	    String[] parts = hoTen.split("\\s+");
+	    StringBuilder sb = new StringBuilder();
+
+	    // Viết hoa chữ cái đầu mỗi từ
+	    for (String p : parts) {
+	        sb.append(Character.toUpperCase(p.charAt(0)))
+	          .append(p.substring(1))
+	          .append(" ");
+	    }
+
+	    // Trả về chuỗi đã chuẩn hóa
+	    return sb.toString().trim();
+	}
+	public static boolean kiemTraTuoi(String ngaySinh) {
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        sdf.setLenient(false); // không cho phép ngày sai định dạng
+        try {
+            Date ns = (Date) sdf.parse(ngaySinh); // ngày sinh
+            Date now = new Date(0);         // ngày hiện tại
+
+            int namSinh = ns.getYear() + 1900;
+            int namHienTai = now.getYear() + 1900;
+
+            int tuoi = namHienTai - namSinh;
+
+            return tuoi >= 15 && tuoi <= 110;
+        } catch (ParseException e) {
+            return false; // ngày sinh không hợp lệ
+        }
+    }
+
+
+
+}

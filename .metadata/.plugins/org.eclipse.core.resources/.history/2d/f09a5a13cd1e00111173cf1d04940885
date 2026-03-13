@@ -1,0 +1,54 @@
+package onTapJava;
+
+import java.util.ArrayList;
+
+import Dao.SinhVienDao;
+
+import java.sql.Connection;
+import Utils.DBUtils;
+import services.DocGhiFile;
+
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class Main {
+	private static Connection connection=null;
+	public static void main(String[] args) {
+		ArrayList<SinhVien> ds=new ArrayList<SinhVien>();
+		 ds=DocGhiFile.docFile();
+		 SinhVienDao dao = SinhVienDao.getInstance();
+		 int ketQua=0;
+	        for(SinhVien a:ds) {
+	        	a.inThongTin();
+	 	        ketQua = dao.themSinhVien(a);
+	        }
+	        if (ketQua > 0) {
+	            System.out.println("Thêm sinh viên thành công!");
+	        } else {
+	            System.out.println("Thêm sinh viên thất bại!");
+	        }
+
+
+	        
+
+	   //   kiem tra ket noi
+//			try {
+//				 connection=DBUtils.getInstance().getConnection();
+//				System.out.println("da ket noi thanh cong");
+//			} catch (Exception e) {
+//				System.out.println("khong ket noi duoc");
+//			}finally {
+//						if(connection!=null)
+//							try {
+//								connection.close();
+//								System.out.println("da ngat ket noi");
+//							} catch (SQLException e) {
+//								// TODO Auto-generated catch block
+//								e.printStackTrace();
+//							}
+//						
+//		}
+
+	}
+
+}
